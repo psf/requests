@@ -1081,6 +1081,13 @@ def test_select_proxy_with_no_proxy(
         ),
         (
             "http://example.com",
+            "other.com",
+            {"http": "http://proxy.com", "no_proxy": None, "no": "example.com"},
+            False,
+            "http://proxy.com",
+        ),
+        (
+            "http://example.com",
             "example.com",
             {"http": "http://proxy.com", "no": ""},
             True,

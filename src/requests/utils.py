@@ -874,9 +874,8 @@ def _extract_no_proxy(proxies: Mapping[str, str | None] | None) -> str | None:
     """Extract an explicit proxy bypass rule ('no_proxy' or 'no') from proxies."""
     if proxies is None:
         return None
-    no_proxy = proxies.get("no_proxy")
-    if no_proxy is not None:
-        return no_proxy
+    if "no_proxy" in proxies:
+        return proxies["no_proxy"]
     return proxies.get("no")
 
 

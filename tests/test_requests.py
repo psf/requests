@@ -2067,7 +2067,7 @@ class TestRequests:
             assert r.status_code == 200
 
         proxies = {"https": INVALID_PROXY}
-        with override_environ(NO_PROXY=host, no_proxy=""):
+        with override_environ(NO_PROXY=host, no_proxy=host):
             r = requests.get(url, proxies=proxies, verify=False)
             assert r.status_code == 200
 
