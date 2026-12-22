@@ -5,6 +5,7 @@ import tarfile
 import zipfile
 from collections import deque
 from io import BytesIO
+from types import SimpleNamespace
 from unittest import mock
 
 import pytest
@@ -320,7 +321,11 @@ class TestAddressInNetwork:
 class TestGuessFilename:
     @pytest.mark.parametrize(
         "value",
-        (1, type("Fake", (object,), {"name": 1})()),
+        (1,
+         SimpleNamespace(name=1),
+         SimpleNamespace(name="<stdin>"),
+         SimpleNamespace(name=b"<stdin>"),
+        ),
     )
     def test_guess_filename_invalid(self, value):
         assert guess_filename(value) is None
@@ -333,7 +338,7 @@ class TestGuessFilename:
         ),
     )
     def test_guess_filename_valid(self, value, expected_type):
-        obj = type("Fake", (object,), {"name": value})()
+        obj = SimpleNamespace(name=value)
         result = guess_filename(obj)
         assert result == value
         assert isinstance(result, expected_type)
