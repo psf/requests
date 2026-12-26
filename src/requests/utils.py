@@ -280,11 +280,20 @@ def get_netrc_auth(
         pass
 
 
-def guess_filename(obj: Any) -> str | None:
+def guess_filename(obj: Any) -> bytes | str | None:
     """Tries to guess the filename of the given object."""
     name = getattr(obj, "name", None)
-    if name and isinstance(name, (str, bytes)) and name[0] != "<" and name[-1] != ">":
-        return os.path.basename(name)  # type: ignore[return-value]  # urllib3 accepts bytes but types str only
+    if name:
+        # Type checkers can't resolve type without returning inside the isinstance block
+        if isinstance(name, str) and (
+            not name.startswith("<") and not name.endswith(">")
+        ):
+            return os.path.basename(name)
+        elif isinstance(name, bytes) and (
+            not name.startswith(b"<") and not name.endswith(b">")
+        ):
+            return os.path.basename(name)
+    return None
 
 
 def extract_zipped_paths(path: str) -> str:
