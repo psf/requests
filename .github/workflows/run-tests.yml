@@ -77,7 +77,9 @@ jobs:
       - name: Install dependencies
         run: |
           make
-          python  -m pip install "urllib3<2"
+          # trustme 1.2.1 can't issue the no-SAN cert used by test_https_warnings
+          # (python-trio/trustme#733). Remove cryptography pin once fixed.
+          python  -m pip install "urllib3<2" "cryptography<51"
       - name: Run tests
         run: |
           make ci
