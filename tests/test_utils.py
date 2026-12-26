@@ -321,10 +321,11 @@ class TestAddressInNetwork:
 class TestGuessFilename:
     @pytest.mark.parametrize(
         "value",
-        (1,
-         SimpleNamespace(name=1),
-         SimpleNamespace(name="<stdin>"),
-         SimpleNamespace(name=b"<stdin>"),
+        (
+            1,
+            SimpleNamespace(name=1),
+            SimpleNamespace(name="<stdin>"),
+            SimpleNamespace(name=b"<stdin>"),
         ),
     )
     def test_guess_filename_invalid(self, value):

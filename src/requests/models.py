@@ -243,7 +243,7 @@ class RequestEncodingMixin:
                 fdata = fp
 
             # urllib3 accepts a utf-8 bytes filename but types str only
-            rf = RequestField(name=k, data=fdata, filename=fn, headers=fh) # type: ignore[arg-type]
+            rf = RequestField(name=k, data=fdata, filename=fn, headers=fh)  # type: ignore[arg-type]
             rf.make_multipart(content_type=ft)
             new_fields.append(rf)
 
